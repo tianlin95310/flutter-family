@@ -1,11 +1,8 @@
-import 'dart:typed_data';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_lib_common/i18n/provider/tl-localizations.dart';
 import 'package:flutter_lib_common/main.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:flutter_lib_common/utils/image-convert-utils.dart';
-import 'dart:ui' as ui;
+import 'package:flutter_lib_common/widget/image-cut-view.dart';
 
 class SettingPage extends BaseStatefulWidget {
   @override
@@ -63,25 +60,8 @@ class SettingPageState extends BaseState {
                         height: 100,
                         child: GestureDetector(
                           onTap: () async {
-                            final ImagePicker _picker = ImagePicker();
-                            XFile? image = await _picker.pickImage(source: ImageSource.gallery);
-                            if (image == null) {
-                              return;
-                            }
-
-                            ui.Image img = await Navigator.pushNamed<dynamic>(
-                              context,
-                              'ImageCutView',
-                              arguments: {
-                                'img': await ImageUtils.loadByXFile(image),
-                                'path': image.path,
-                              },
-                            );
-                            ByteData? byteData = await img.toByteData(format: ui.ImageByteFormat.png);
-                            if (image == null) {
-                              return;
-                            }
-                            this.img = byteData!.buffer.asUint8List();
+                            final uint8List = await ImageCutView.imagePicker(context);
+                            this.img = uint8List;
                             setState(() {});
                           },
                           child: this.img == null
@@ -116,7 +96,7 @@ class SettingPageState extends BaseState {
           physics: BouncingScrollPhysics(),
           children: [
             ListTile(
-              title: Text(I18n.of(context).themeSetting),
+              title: Text(TlLocalizations.of(context).themeSetting),
               onTap: () {
                 Navigator.pushNamed(context, 'ThemeSetting');
               },
@@ -125,7 +105,7 @@ class SettingPageState extends BaseState {
               height: 1,
             ),
             ListTile(
-              title: Text(I18n.of(context).languageSetting),
+              title: Text(TlLocalizations.of(context).languageSetting),
               onTap: () {
                 Navigator.pushNamed(context, 'LanguageSetting');
               },

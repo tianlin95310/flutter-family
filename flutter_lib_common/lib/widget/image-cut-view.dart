@@ -2,16 +2,49 @@ import 'dart:io';
 import 'dart:math';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_lib_common/utils/image-convert-utils.dart';
+import 'package:image_picker/image_picker.dart';
 
 class ImageCutView extends StatefulWidget {
+  /// 文件选择并自动截取
+  static Future<Uint8List?> imagePicker(BuildContext context) async {
+    final ImagePicker _picker = ImagePicker();
+    XFile? imageXF = await _picker.pickImage(source: ImageSource.gallery);
+    if (imageXF == null) {
+      return null;
+    }
+
+    final image = await ImageUtils.loadByXFile(imageXF);
+
+    ui.Image? img = await Navigator.push<dynamic>(
+      context,
+      MaterialPageRoute(
+        builder: (c) => ImageCutView(
+          arguments: {
+            'image': image,
+            'path': imageXF.path, // in web, is was blob:http uri
+          },
+        ),
+      ),
+    );
+    if (img == null) {
+      return null;
+    }
+    ByteData? byteData = await img.toByteData(format: ui.ImageByteFormat.png);
+
+    var uint8List = byteData!.buffer.asUint8List();
+    return uint8List;
+  }
+
   final Map? arguments;
 
   const ImageCutView({Key? key, this.arguments}) : super(key: key);
 
   @override
   State<StatefulWidget> createState() {
-    ui.Image _image = (arguments ?? {})['img'];
+    ui.Image _image = (arguments ?? {})['image'];
     String path = (arguments ?? {})['path'] ?? '';
     return ImageCutViewState(_image, path);
   }
@@ -43,9 +76,10 @@ class ImageCutViewState extends State<ImageCutView> {
       return;
     }
     print('initRadius');
+    final mqd = MediaQuery.of(context);
     this.cutSize = Size(
-      MediaQuery.of(context).size.width,
-      MediaQuery.of(context).size.height - MediaQuery.of(context).padding.top - kToolbarHeight,
+      mqd.size.width,
+      mqd.size.height - mqd.padding.top - kToolbarHeight,
     );
     double conAsp = this.cutSize!.aspectRatio;
     x = cutSize!.width / 2;
@@ -140,6 +174,12 @@ class ImageCutViewState extends State<ImageCutView> {
   }
 
   @override
+  void dispose() {
+    // Navigator.pop(context, img);
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     initRadius(context);
     return Scaffold(
@@ -153,7 +193,7 @@ class ImageCutViewState extends State<ImageCutView> {
                 this.saveImage();
               },
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding: const EdgeInsets.all(8),
                 child: Icon(Icons.photo_size_select_large),
               ),
             ),
@@ -199,7 +239,7 @@ class ImageCutViewState extends State<ImageCutView> {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      Image.file(File(path)),
+                      kIsWeb ? Image.network(path) : Image.file(File(path)),
                       CustomPaint(
                         painter: ImageCutPainter(x, y, radius),
                       ),

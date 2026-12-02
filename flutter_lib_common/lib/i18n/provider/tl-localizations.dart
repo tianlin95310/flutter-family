@@ -11,12 +11,19 @@ class TlLocalizations with ChangeNotifier {
   Locale get locale => _locale;
 
   String get main => $('main');
+
   String get news => $('news');
+
   String get mine => $('mine');
+
   String get themeSetting => $('themeSetting');
+
   String get languageSetting => $('languageSetting');
+
   String get chinese => $('chinese');
+
   String get english => $('english');
+
   String get product => $('product');
 
   String get cart => $('cart');
@@ -44,8 +51,9 @@ class TlLocalizations with ChangeNotifier {
     return Provider.of<TlLocalizations>(context, listen: listen);
   }
 
-  $(String key){
+  $(String key) {
     return _localizedValues[_locale.languageCode][key] ?? key ?? '';
   }
+
   static Map _localizedValues = {...en, ...zh};
 }

@@ -4,6 +4,7 @@ import 'package:flutter_biz_main/home/main.dart';
 import 'package:flutter_biz_main/news/main.dart';
 import 'package:flutter_biz_main/product/main.dart';
 import 'package:flutter_biz_main/setting/main.dart';
+import 'package:flutter_lib_common/i18n/provider/tl-localizations.dart';
 import 'package:flutter_lib_common/main.dart';
 
 final Map<String, WidgetBuilder> mainRoutes = {
@@ -87,23 +88,23 @@ class _MainPageState extends BaseState<MainPage>
         type: BottomNavigationBarType.fixed,
         items: [
           BottomNavigationBarItem(
-            label: I18n.of(context).main,
+            label: TlLocalizations.of(context).main,
             icon: Icon(Icons.home),
           ),
           BottomNavigationBarItem(
-            label: I18n.of(context).news,
+            label: TlLocalizations.of(context).news,
             icon: Icon(Icons.message),
           ),
           BottomNavigationBarItem(
-            label: I18n.of(context).cart,
+            label: TlLocalizations.of(context).cart,
             icon: Icon(Icons.car_rental),
           ),
           BottomNavigationBarItem(
-            label: I18n.of(context).product,
+            label: TlLocalizations.of(context).product,
             icon: Icon(Icons.production_quantity_limits),
           ),
           BottomNavigationBarItem(
-            label: I18n.of(context).mine,
+            label: TlLocalizations.of(context).mine,
             icon: Icon(Icons.account_box_sharp),
           ),
         ],

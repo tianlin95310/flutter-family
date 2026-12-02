@@ -15,15 +15,25 @@ class TlLocalizationsRP extends Notifier<Locale> {
   }
 
   String get main => $('main');
+
   String get news => $('news');
+
   String get mine => $('mine');
+
   String get themeSetting => $('themeSetting');
+
   String get languageSetting => $('languageSetting');
+
   String get chinese => $('chinese');
+
   String get english => $('english');
+
   String get product => $('product');
+
   String get cart => $('cart');
+
   String get custom_widget => $('custom_widget');
+
   String get appTitle => $('custom_widget');
 
   // 用于获取文字信息
@@ -31,9 +41,10 @@ class TlLocalizationsRP extends Notifier<Locale> {
     return Localizations.of(context, TlLocalizationsRP);
   }
 
-  $(String key){
+  $(String key) {
     return _localizedValues[_locale.languageCode][key] ?? key ?? '';
   }
+
   static Map _localizedValues = {...en, ...zh};
 
   @override

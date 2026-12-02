@@ -29,7 +29,7 @@ class MyAppRiverPod extends StatelessWidget {
               final themes = ref.read(themeProvider.notifier);
               final localizations = ref.read(localizationsProvider.notifier);
 
-              int theme = config['theme'] ?? 1;
+              int theme = config['theme'] ?? 0;
               String language = config['language'] ?? 'zh-CN';
 
               themes.changeTheme(theme);
