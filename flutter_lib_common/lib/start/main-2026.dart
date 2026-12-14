@@ -31,16 +31,6 @@ class MyApp2026 extends StatelessWidget {
       localizations = TlLocalizations(Locale("en", 'US'));
     }
 
-    /// 1,Provider
-    /// Provider是最基本的Provider组件，可以使用它为组件树中的任何位置提供值，但是当该值更改的时候，它并不会更新UI
-    /// 2,ChangeNotifierProvider
-    /// 它跟Provider组件不同，ChangeNotifierProvider会监听模型对象的变化，而且当数据改变时，它也会重建Consumer（消费者）
-    /// 3,MultiProvider
-    /// 4,ProxyProvider
-    /// 5,ChangeNotifierProxyProvider
-    /// 6,StreamProvider
-    /// 7,FutureProvider
-    /// 8,ListenableProxyProvider
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: themes),

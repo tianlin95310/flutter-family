@@ -3,15 +3,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../language/zh.dart';
 import '../language/en.dart';
 
-class TlLocalizationsRP extends Notifier<Locale> {
-  late Locale _locale;
+class TlLocalizationsRP {
+  TlLocalizationsRP(this._locale);
 
-  TlLocalizationsRP();
+  Locale _locale;
 
   Locale get locale => _locale;
 
   set locale(Locale value) {
     _locale = value;
+  }
+
+  // 用于获取文字信息
+  static TlLocalizationsRP of(BuildContext context) {
+    return Localizations.of(context, TlLocalizationsRP);
+  }
+
+  $(String key) {
+    return _localizedValues[_locale.languageCode][key] ?? key ?? '';
   }
 
   String get main => $('main');
@@ -36,19 +45,27 @@ class TlLocalizationsRP extends Notifier<Locale> {
 
   String get appTitle => $('custom_widget');
 
-  // 用于获取文字信息
-  static TlLocalizationsRP of(BuildContext context) {
-    return Localizations.of(context, TlLocalizationsRP);
-  }
-
-  $(String key) {
-    return _localizedValues[_locale.languageCode][key] ?? key ?? '';
-  }
-
   static Map _localizedValues = {...en, ...zh};
+}
 
+class LocaleNotifier extends Notifier<Locale> {
   @override
   Locale build() {
-    return Locale("zh", 'CN');
+    return const Locale('zh', 'CN');
+  }
+
+  void setLocale(Locale next) {
+    if (next.languageCode == state.languageCode) return;
+    state = next;
+  }
+
+  void switchLocale() {
+    if (state.languageCode == 'zh') {
+      state = const Locale('en');
+    } else {
+      state = const Locale('zh');
+    }
   }
 }
+
+final localeNotifierProvider = NotifierProvider<LocaleNotifier, Locale>(LocaleNotifier.new);

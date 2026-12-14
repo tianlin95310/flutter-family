@@ -7,6 +7,10 @@ final Map en = {
     'languageSetting': 'LanguageSetting',
     'chinese': 'Chinese',
     'english': 'English',
-    'custom_widget': 'Custom Widgets'
+    'custom_widget': 'Custom Widgets',
+    'hintText_ai': 'Input Your Question?',
+    'page_setting': 'Setting Page',
+    'zh': 'Chinese',
+    'en': 'English'
   }
 };

@@ -25,7 +25,7 @@ mixin AutoDispose on ConsumerState {
       item.cancel();
     }
     for (var item in _aborts) {
-      item.complete();
+      item.completeError(new FlutterError('user canceled'));
     }
     for (var item in _notifiers) {
       item.dispose();
@@ -42,6 +42,9 @@ mixin AutoDispose on ConsumerState {
   }
 
   void addListener(Object? obj) {
+    if (obj == null) {
+      return;
+    }
     if (obj is StreamSubscription) {
       _stream.add(obj);
     } else if (obj is CancelToken) {
@@ -56,6 +59,8 @@ mixin AutoDispose on ConsumerState {
       for (var item in obj) {
         addListener(item);
       }
+    } else {
+      throw new FlutterError('${obj.runtimeType} have not any disploser');
     }
   }
 

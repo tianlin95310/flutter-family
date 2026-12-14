@@ -58,12 +58,14 @@ dependencies:
 
   shared_preferences: ^2.5.6
 
+  uuid: ^4.7.0
+
+#  升级传递子依赖-传递依赖
+#  flutter pub upgrade <package_name> --major-versions
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
-
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
 
 flutter:
   # The following line ensures that the Material Icons font is

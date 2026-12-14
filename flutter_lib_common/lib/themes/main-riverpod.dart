@@ -30,7 +30,7 @@ class TLThemesRP extends Notifier<int> {
     _themeIndex = theme;
   }
 
-  get primaryColor => [Colors.cyanAccent, Colors.blueAccent, Colors.amberAccent, Colors.pinkAccent][_themeIndex];
+  Color get primaryColor => [Colors.cyanAccent, Colors.blueAccent, Colors.amberAccent, Colors.pinkAccent][_themeIndex];
 
   ThemeData get theme => [
         ThemeData(
@@ -42,11 +42,10 @@ class TLThemesRP extends Notifier<int> {
             indicatorColor: primaryColor,
             iconTheme: IconThemeData(color: Colors.black54),
             iconButtonTheme: IconButtonThemeData(
-              // style: ButtonStyle(
-              //   iconColor: WidgetStatePropertyAll(Colors.grey),
-              // ),
-              style: IconButton.styleFrom(foregroundColor: Colors.black54)
-            ),
+                // style: ButtonStyle(
+                //   iconColor: WidgetStatePropertyAll(Colors.grey),
+                // ),
+                style: IconButton.styleFrom(foregroundColor: Colors.black54)),
             appBarTheme: AppBarTheme(backgroundColor: primaryColor)),
         ThemeData(
             primaryColor: primaryColor,
